@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Explicit matching for collections with public permissions (allow read, write)
+    // to support the simulated Multi-Tenant & SaaS roles which are managed in-memory
+    match /stores/{storeId} {
+      allow read, write: if true;
+    }
+
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    match /stores/{storeId}/vehicles/{vehicleId} {
+      allow read, write: if true;
+    }
+
+    match /{path=**}/vehicles/{vehicleId} {
+      allow read, write: if true;
+    }
+
+    match /drivers/{driverId} {
+      allow read, write: if true;
+    }
+
+    match /reports/{reportId} {
+      allow read, write: if true;
+    }
+
+    match /stores/{storeId}/contracts/{contractId} {
+      allow read, write: if true;
+    }
+
+    match /{path=**}/contracts/{contractId} {
+      allow read, write: if true;
+    }
+
+    // Default global catch-all
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

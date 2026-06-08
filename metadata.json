@@ -1,0 +1,6 @@
+{
+  "name": "مسار",
+  "description": "نظام مسار الموحد لإدارة وتشغيل مكاتب تأجير السيارات في المحافظات السورية؛ السجل الأمني والوطني الموحد لحماية وتتبع أساطيل النقل من التغول والمخاطر.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

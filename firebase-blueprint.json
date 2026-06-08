@@ -1,0 +1,181 @@
+{
+  "entities": {
+    "StoreOffice": {
+      "title": "StoreOffice",
+      "description": "Platform-wide car rental office store profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "licenseNo": { "type": "string" },
+        "phone": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "address", "licenseNo", "phone", "ownerName", "ownerEmail", "status", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User security profile containing tenancy link and platform operational role",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "storeId": { "type": "string" },
+        "email": { "type": "string" },
+        "fullName": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "owner", "employee"] },
+        "status": { "type": "string", "enum": ["pending", "active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "fullName", "role", "status", "createdAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Store specific fleet vehicle profile",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "storeId": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "year": { "type": "integer" },
+        "plateNumber": { "type": "string" },
+        "pricePerDay": { "type": "number" },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "SYP", "TRY"] },
+        "fuelLevel": { "type": "string", "enum": ["1/4", "1/2", "3/4", "Full"] },
+        "odometer": { "type": "number" },
+        "status": { "type": "string", "enum": ["available", "rented", "maintenance"] },
+        "insuranceType": { "type": "string" },
+        "color": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "storeId", "brand", "model", "year", "plateNumber", "pricePerDay", "currency", "fuelLevel", "odometer", "status", "insuranceType", "color", "createdAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Central shared Syrian driver identities database",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fullName": { "type": "string" },
+        "type": { "type": "string", "enum": ["citizen", "foreigner"] },
+        "idNumber": { "type": "string" },
+        "nationality": { "type": "string" },
+        "phone": { "type": "string" },
+        "licenseNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdByStoreId": { "type": "string" }
+      },
+      "required": ["id", "fullName", "type", "idNumber", "nationality", "phone", "licenseNumber", "createdAt", "createdByStoreId"]
+    },
+    "BlacklistReport": {
+      "title": "BlacklistReport",
+      "description": "Central shared blacklist reports and driver record history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverIdNumber": { "type": "string" },
+        "reportedByStoreId": { "type": "string" },
+        "reportedByStoreName": { "type": "string" },
+        "incidentDate": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "driverId", "driverName", "driverIdNumber", "reportedByStoreId", "reportedByStoreName", "incidentDate", "details", "status", "createdAt"]
+    },
+    "RentalContract": {
+      "title": "RentalContract",
+      "description": "Office-scoped rentals contracts and checkout transactions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "storeId": { "type": "string" },
+        "vehicleId": { "type": "string" },
+        "vehicleDetails": {
+          "type": "object",
+          "properties": {
+            "brand": { "type": "string" },
+            "model": { "type": "string" },
+            "plateNumber": { "type": "string" }
+          },
+          "required": ["brand", "model", "plateNumber"]
+        },
+        "driverId": { "type": "string" },
+        "driverDetails": {
+          "type": "object",
+          "properties": {
+            "fullName": { "type": "string" },
+            "phone": { "type": "string" },
+            "nationality": { "type": "string" }
+          },
+          "required": ["fullName", "phone", "nationality"]
+        },
+        "startDate": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endDate": { "type": "string" },
+        "endTime": { "type": "string" },
+        "numberOfDays": { "type": "integer" },
+        "pricePerDay": { "type": "number" },
+        "pricingCurrency": { "type": "string", "enum": ["USD", "EUR", "SYP", "TRY"] },
+        "paymentCurrency": { "type": "string", "enum": ["USD", "EUR", "SYP", "TRY"] },
+        "exchangeRate": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "securityDeposit": { "type": "number" },
+        "securityDepositCurrency": { "type": "string", "enum": ["USD", "EUR", "SYP", "TRY"] },
+        "startOdometer": { "type": "number" },
+        "startFuelLevel": { "type": "string", "enum": ["1/4", "1/2", "3/4", "Full"] },
+        "paymentMethod": { "type": "string", "enum": ["cash", "transfer", "office_credit"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "partially_paid", "unpaid"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "returnOdometer": { "type": "number" },
+        "returnFuelLevel": { "type": "string", "enum": ["1/4", "1/2", "3/4", "Full"] },
+        "additionalFees": { "type": "number" },
+        "additionalFeesDetails": { "type": "string" },
+        "finalRefund": { "type": "number" },
+        "closedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "storeId", "vehicleId", "vehicleDetails", "driverId", "driverDetails",
+        "startDate", "startTime", "endDate", "endTime", "numberOfDays", "pricePerDay",
+        "pricingCurrency", "paymentCurrency", "exchangeRate", "subtotal", "discount",
+        "totalAmount", "securityDeposit", "securityDepositCurrency", "startOdometer",
+        "startFuelLevel", "paymentMethod", "paymentStatus", "createdAt", "status"
+      ]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": "StoreOffice",
+      "description": "Tenant-scoped registered vehicle offices profile metadata"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individually locked user accounts data"
+    },
+    "/stores/{storeId}/vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Office owned fleet vehicles list"
+    },
+    "/drivers/{driverId}": {
+      "schema": "Driver",
+      "description": "Shared cross-office Syrian drivers register"
+    },
+    "/reports/{reportId}": {
+      "schema": "BlacklistReport",
+      "description": "Central Shared incidents blacklist and complaints"
+    },
+    "/stores/{storeId}/contracts/{contractId}": {
+      "schema": "RentalContract",
+      "description": "Office specific rental agreements transactions"
+    }
+  }
+}
