@@ -3,6 +3,10 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
+import admin from "firebase-admin";
+
+admin.initializeApp();
+const authAdmin = admin.auth();
 
 dotenv.config();
 
@@ -36,6 +40,22 @@ try {
 // 1. Core API Endpoints
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", time: new Date().toISOString() });
+});
+
+app.post("/api/delete-user", async (req, res) => {
+  const { uid } = req.body;
+  if (!uid) {
+    return res.status(400).json({ error: "Missing uid" });
+  }
+  console.log(`[Server] Attempting to delete Auth user with UID: ${uid}`);
+  try {
+    await authAdmin.deleteUser(uid);
+    console.log(`[Server] Auth user ${uid} deleted successfully.`);
+    return res.json({ success: true });
+  } catch (error: any) {
+    console.error(`[Server] Error deleting Auth user ${uid}:`, error);
+    return res.status(500).json({ error: error.message });
+  }
 });
 
 // OCR scan router

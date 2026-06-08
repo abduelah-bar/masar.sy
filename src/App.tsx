@@ -1179,6 +1179,12 @@ function SuperAdminView({
           setUsers(prev => prev.filter(u => u.id !== userId));
           
           if (isDbOnline) {
+            await fetch('/api/delete-user', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ uid: userId })
+            }).then(r => { if (!r.ok) throw new Error('Failed to delete user account'); });
+            
             await deleteDoc(doc(db, "users", userId));
           }
           alert("تم حذف المستخدم بنجاح.");
